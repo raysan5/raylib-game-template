@@ -40,9 +40,11 @@ git clone --depth 1 --branch 6.0 https://github.com/raysan5/raylib
 make -C raylib/src
 git clone https://github.com/$(User Name)/$(Repo Name).git
 cd $(Repo Name)
-make -C src
+make -C src RAYLIB_PATH=../../raylib
 src/raylib_game
 ```
+
+The `RAYLIB_PATH` value is relative to `src` because `make -C src` changes into that directory. Adjust it if your raylib checkout is elsewhere.
 
 This template has been created to be used with raylib (www.raylib.com) and it's licensed under an unmodified zlib/libpng license.
 
